@@ -1,6 +1,6 @@
 --cpu Cortex-M0+
 "..\output\delay.o"
-"..\output\oled.o"
+"..\output\epaper.o"
 "..\output\key.o"
 "..\output\dht11.o"
 "..\output\main.o"

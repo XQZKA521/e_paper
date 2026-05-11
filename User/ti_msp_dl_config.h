@@ -197,6 +197,10 @@ extern "C" {
 #define GPIO_GRP_0_RES_PORT                                              (GPIOB)
 #define GPIO_GRP_0_RES_PIN                                      (DL_GPIO_PIN_23)
 #define GPIO_GRP_0_RES_IOMUX                                     (IOMUX_PINCM51)
+/* Defines for BUSY: GPIOC.6 with pinCMx 84 */
+#define GPIO_GRP_0_BUSY_PORT                                             (GPIOC)
+#define GPIO_GRP_0_BUSY_PIN                                     (DL_GPIO_PIN_6)
+#define GPIO_GRP_0_BUSY_IOMUX                                    (IOMUX_PINCM84)
 /* Port definition for Pin Group KEY */
 #define KEY_PORT                                                         (GPIOB)
 
