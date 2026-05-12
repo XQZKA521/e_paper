@@ -38,7 +38,7 @@ extern uint8_t EPD_GRAM[EPD_HEIGHT][EPD_WIDTH_BYTES];
 #define EPD_SDIN_Clr()  DL_GPIO_clearPins(GPIOB, GPIO_GRP_0_D1_PIN)
 #define EPD_SDIN_Set()  DL_GPIO_setPins(GPIOB, GPIO_GRP_0_D1_PIN)
 
-/* BUSY - Busy Status on this board (input: high=idle, low=busy) */
+/* BUSY - Busy Status (input: HIGH=busy, LOW=idle) */
 #define EPD_BUSY_READ() DL_GPIO_readPins(GPIOC, GPIO_GRP_0_BUSY_PIN)
 
 /* ---- SSD1619 / SSD1619A-like Command Set ---- */
@@ -54,10 +54,10 @@ extern uint8_t EPD_GRAM[EPD_HEIGHT][EPD_WIDTH_BYTES];
 #define EPD_CMD_DISPLAY_UPDATE_CTRL2      0x22
 #define EPD_CMD_WRITE_RAM_BW              0x24
 #define EPD_CMD_WRITE_RAM_RED             0x26
+#define EPD_CMD_LOAD_LUT                  0x2C
 #define EPD_CMD_SET_DUMMY_LINE_PERIOD     0x3A
 #define EPD_CMD_SET_GATE_LINE_WIDTH       0x3B
 #define EPD_CMD_BORDER_WAVEFORM           0x3C
-#define EPD_CMD_LOAD_TEMP_AND_WAVEFORM    0x22
 #define EPD_CMD_SET_RAM_X_RANGE           0x44
 #define EPD_CMD_SET_RAM_Y_RANGE           0x45
 #define EPD_CMD_AUTO_WRITE_RED_RAM        0x46
@@ -73,15 +73,21 @@ extern uint8_t EPD_GRAM[EPD_HEIGHT][EPD_WIDTH_BYTES];
 void EPD_WR_Byte(uint8_t dat, uint8_t cmd);
 void EPD_WaitBusy(void);
 
+/*
+ * wait parameter for display functions:
+ *   0 = return immediately after sending commands
+ *   1 = wait until BUSY pin goes low (display update complete)
+ */
+
 /* Init / Power */
-void EPD_Init(void);
-void EPD_DeepSleep(void);
+void EPD_Init(uint8_t wait);
+void EPD_DeepSleep(uint8_t wait);
 
 /* Display Update */
-void EPD_Update(void);
+void EPD_Update(uint8_t wait);
 void EPD_ClearBuffer(uint8_t color);
-void EPD_Clear(void);
-void EPD_Refresh_Gram(void);
+void EPD_Clear(uint8_t wait);
+void EPD_Refresh_Gram(uint8_t wait);
 
 /* Drawing (operate on GRAM) */
 void EPD_DrawPoint(uint16_t x, uint16_t y, uint8_t t);

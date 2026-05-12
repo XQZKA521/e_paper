@@ -73,4 +73,5 @@
   ..\Source\ti\driverlib\dl_unicommuart.h \
   ..\Source\ti\driverlib\dl_vref.h ..\Source\ti\driverlib\dl_wwdt.h \
   ..\Source\ti\driverlib\m0p\dl_interrupt.h \
-  ..\Source\ti\driverlib\m0p\dl_systick.h ..\User\..\Project\epaper.h
+  ..\Source\ti\driverlib\m0p\dl_systick.h ..\User\..\Project\epaper.h \
+  key.h ..\BSP\delay\delay.h

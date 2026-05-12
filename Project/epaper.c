@@ -69,8 +69,9 @@ void EPD_WR_Byte(uint8_t dat, uint8_t cmd)
 
 void EPD_WaitBusy(void)
 {
-    uint32_t timeout = 1000; /* wait until BUSY is released */
-    while (EPD_BUSY_READ() == 0) {
+    uint32_t timeout = 1000; /* up to 10s full refresh */
+    /* BUSY=HIGH(1) means busy, LOW(0) means idle */
+    while (DL_GPIO_readPins(GPIOC, DL_GPIO_PIN_6)) {
         delay_ms(10);
         if (--timeout == 0) break;
     }
@@ -101,7 +102,7 @@ static void EPD_WritePlane(uint8_t cmd, const uint8_t *buffer, uint8_t fill, boo
     uint16_t i;
     uint16_t len = EPD_HEIGHT * EPD_WIDTH_BYTES;
 
-    EPD_SetRamAddress(0x00, 0x0000);
+    EPD_SetRamAddress(0x00, EPD_HEIGHT - 1);
 
     EPD_DC_Clr();
     EPD_CS_Clr();
@@ -117,7 +118,7 @@ static void EPD_WritePlane(uint8_t cmd, const uint8_t *buffer, uint8_t fill, boo
 
 /* ---- Init / Power ---- */
 
-void EPD_Init(void)
+void EPD_Init(uint8_t wait)
 {
     EPD_CS_Set();
 
@@ -145,11 +146,7 @@ void EPD_Init(void)
         EPD_CmdWithArgs(EPD_CMD_DRIVER_OUTPUT_CTRL, args3, 3);
     }
     {
-        uint8_t args2[] = { 0x00, 0x00 };
-        EPD_CmdWithArgs(EPD_CMD_GATE_SCAN_START_POS, args2, 2);
-    }
-    {
-        uint8_t args1[] = { 0x03 };
+        uint8_t args1[] = { 0x01 };
         EPD_CmdWithArgs(EPD_CMD_DATA_ENTRY_MODE, args1, 1);
     }
     {
@@ -165,7 +162,7 @@ void EPD_Init(void)
         EPD_CmdWithArgs(EPD_CMD_SET_RAM_Y_RANGE, args4, 4);
     }
 
-    EPD_SetRamAddress(0x00, 0x0000);
+    EPD_SetRamAddress(0x00, EPD_HEIGHT - 1);
 
     {
         uint8_t args1[] = { 0x05 };
@@ -193,29 +190,32 @@ void EPD_Init(void)
     }
     {
         uint8_t args1[] = { 0xB1 };
-        EPD_CmdWithArgs(EPD_CMD_LOAD_TEMP_AND_WAVEFORM, args1, 1);
+        EPD_CmdWithArgs(EPD_CMD_LOAD_LUT, args1, 1);
     }
     EPD_Cmd(EPD_CMD_MASTER_ACTIVATION);
-    EPD_WaitBusy();
+    if (wait) EPD_WaitBusy();
 }
 
-void EPD_DeepSleep(void)
+void EPD_DeepSleep(uint8_t wait)
 {
     uint8_t args1[] = { 0x01 };
     EPD_CmdWithArgs(EPD_CMD_DEEP_SLEEP, args1, 1);
     delay_ms(10);
+    if (wait) EPD_WaitBusy();
 }
 
 /* ---- Display Update ---- */
 
-void EPD_Update(void)
+void EPD_Update(uint8_t wait)
 {
     uint8_t args1[] = { 0xF7 };
     EPD_CmdWithArgs(EPD_CMD_DISPLAY_UPDATE_CTRL2, args1, 1);
     EPD_Cmd(EPD_CMD_MASTER_ACTIVATION);
-    delay_ms(200);
-    EPD_WaitBusy();
-    delay_ms(100);
+    delay_ms(50);
+    if (wait) {
+        EPD_WaitBusy();
+        delay_ms(100);
+    }
 }
 
 void EPD_ClearBuffer(uint8_t color)
@@ -231,19 +231,25 @@ void EPD_ClearBuffer(uint8_t color)
     }
 }
 
-void EPD_Clear(void)
+void EPD_Clear(uint8_t wait)
 {
     EPD_ClearBuffer(0);
     EPD_WritePlane(EPD_CMD_WRITE_RAM_BW, &EPD_GRAM[0][0], 0xFF, false);
+    EPD_WritePlane(EPD_CMD_WRITE_RAM_RED, &EPD_GRAM[0][0], 0x00, false);
 
-    EPD_Update();
+    EPD_Update(wait);
 }
 
-void EPD_Refresh_Gram(void)
+/*
+ * Write GRAM contents using the SSD1619 RAM mapping.
+ * For a black/white-only test image on a tri-color panel, RED RAM must stay 0x00.
+ */
+void EPD_Refresh_Gram(uint8_t wait)
 {
     EPD_WritePlane(EPD_CMD_WRITE_RAM_BW, &EPD_GRAM[0][0], 0xFF, true);
+    EPD_WritePlane(EPD_CMD_WRITE_RAM_RED, &EPD_GRAM[0][0], 0x00, false);
 
-    EPD_Update();
+    EPD_Update(wait);
 }
 
 /* ---- Drawing ---- */
