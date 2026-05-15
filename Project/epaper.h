@@ -38,7 +38,7 @@ extern uint8_t EPD_GRAM[EPD_HEIGHT][EPD_WIDTH_BYTES];
 #define EPD_SDIN_Clr()  DL_GPIO_clearPins(GPIOB, GPIO_GRP_0_D1_PIN)
 #define EPD_SDIN_Set()  DL_GPIO_setPins(GPIOB, GPIO_GRP_0_D1_PIN)
 
-/* BUSY - Busy Status (input: HIGH=busy, LOW=idle) */
+/* BUSY - Busy Status (input: LOW=busy, HIGH=idle) */
 #define EPD_BUSY_READ() DL_GPIO_readPins(GPIOC, GPIO_GRP_0_BUSY_PIN)
 
 /* ---- SSD1619 / SSD1619A-like Command Set ---- */

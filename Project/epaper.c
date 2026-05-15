@@ -69,9 +69,10 @@ void EPD_WR_Byte(uint8_t dat, uint8_t cmd)
 
 void EPD_WaitBusy(void)
 {
+   // delay_ms(10);
     uint32_t timeout = 1000; /* up to 10s full refresh */
-    /* BUSY=HIGH(1) means busy, LOW(0) means idle */
-    while (DL_GPIO_readPins(GPIOC, DL_GPIO_PIN_6)) {
+    /* On this board: BUSY=HIGH means busy, LOW means idle */
+    while (!(DL_GPIO_readPins(GPIOC, DL_GPIO_PIN_6)& DL_GPIO_PIN_6)) {
         delay_ms(10);
         if (--timeout == 0) break;
     }
@@ -208,7 +209,7 @@ void EPD_DeepSleep(uint8_t wait)
 
 void EPD_Update(uint8_t wait)
 {
-    uint8_t args1[] = { 0xF7 };
+    uint8_t args1[] = { 0xF4 };
     EPD_CmdWithArgs(EPD_CMD_DISPLAY_UPDATE_CTRL2, args1, 1);
     EPD_Cmd(EPD_CMD_MASTER_ACTIVATION);
     delay_ms(50);
