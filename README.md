@@ -1,7 +1,7 @@
 # MSPM0G3519 E-Paper Display System
 
 基于 TI MSPM0G3519 微控制器的电子墨水屏驱动与应用系统，支持图片轮播、文字渲染、以及 PC 性能监控显示。
-
+基于MSPMG3519的关于汉朔4.2寸黑白电子价签墨水屏E042A13显示器的墨水屏驱动及例程
 ## 功能特性
 
 ### 普通模式（4x4 矩阵键盘控制）
@@ -151,3 +151,4 @@ END
 - [TI MSPM0 SDK](https://www.ti.com/tool/MSPM0-SDK)
 - [ARM CMSIS](https://github.com/ARM-software/CMSIS)
 - 字模数据来源于 SSD1306 OLED 开源驱动
+
