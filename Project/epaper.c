@@ -69,10 +69,9 @@ void EPD_WR_Byte(uint8_t dat, uint8_t cmd)
 
 void EPD_WaitBusy(void)
 {
-   // delay_ms(10);
     uint32_t timeout = 1000; /* up to 10s full refresh */
     /* On this board: BUSY=HIGH means busy, LOW means idle */
-    while (!(DL_GPIO_readPins(GPIOC, DL_GPIO_PIN_6)& DL_GPIO_PIN_6)) {
+    while (!(EPD_BUSY_READ())) {
         delay_ms(10);
         if (--timeout == 0) break;
     }
@@ -209,7 +208,7 @@ void EPD_DeepSleep(uint8_t wait)
 
 void EPD_Update(uint8_t wait)
 {
-    uint8_t args1[] = { 0xF4 };
+    uint8_t args1[] = { 0xF7 };
     EPD_CmdWithArgs(EPD_CMD_DISPLAY_UPDATE_CTRL2, args1, 1);
     EPD_Cmd(EPD_CMD_MASTER_ACTIVATION);
     delay_ms(50);
@@ -237,19 +236,24 @@ void EPD_Clear(uint8_t wait)
     EPD_ClearBuffer(0);
     EPD_WritePlane(EPD_CMD_WRITE_RAM_BW, &EPD_GRAM[0][0], 0xFF, false);
     EPD_WritePlane(EPD_CMD_WRITE_RAM_RED, &EPD_GRAM[0][0], 0x00, false);
-
     EPD_Update(wait);
 }
 
-/*
- * Write GRAM contents using the SSD1619 RAM mapping.
- * For a black/white-only test image on a tri-color panel, RED RAM must stay 0x00.
- */
 void EPD_Refresh_Gram(uint8_t wait)
 {
     EPD_WritePlane(EPD_CMD_WRITE_RAM_BW, &EPD_GRAM[0][0], 0xFF, true);
     EPD_WritePlane(EPD_CMD_WRITE_RAM_RED, &EPD_GRAM[0][0], 0x00, false);
+    EPD_Update(wait);
+}
 
+void EPD_ClearThenRefresh_Gram(uint8_t wait)
+{
+    EPD_WritePlane(EPD_CMD_WRITE_RAM_BW, &EPD_GRAM[0][0], 0xFF, false);
+    EPD_WritePlane(EPD_CMD_WRITE_RAM_RED, &EPD_GRAM[0][0], 0xFF, false);
+    EPD_Update(1);
+
+    EPD_WritePlane(EPD_CMD_WRITE_RAM_BW, &EPD_GRAM[0][0], 0xFF, true);
+    EPD_WritePlane(EPD_CMD_WRITE_RAM_RED, &EPD_GRAM[0][0], 0x00, false);
     EPD_Update(wait);
 }
 
@@ -387,7 +391,7 @@ void EPD_DrawBMP(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, const uint8
             uint8_t j;
             for (j = 0; j < 8; j++) {
                 if (x + j < x1) {
-                    EPD_DrawPoint(x + j, y, (dat & (0x80 >> j)) ? 1 : 0);
+                    EPD_DrawPoint(x + j, y, (dat & (0x80 >> j)) ? 0 : 1);
                 }
             }
         }

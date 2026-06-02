@@ -123,25 +123,25 @@ extern "C" {
 #define GPIO_UART_0_IOMUX_TX                                     (IOMUX_PINCM21)
 #define GPIO_UART_0_IOMUX_RX_FUNC                      IOMUX_PINCM22_PF_UART0_RX
 #define GPIO_UART_0_IOMUX_TX_FUNC                      IOMUX_PINCM21_PF_UART0_TX
-#define UART_0_BAUD_RATE                                                (500000)
-#define UART_0_IBRD_40_MHZ_500000_BAUD                                       (5)
-#define UART_0_FBRD_40_MHZ_500000_BAUD                                       (0)
+#define UART_0_BAUD_RATE                                                (115200)
+#define UART_0_IBRD_40_MHZ_115200_BAUD                                      (21)
+#define UART_0_FBRD_40_MHZ_115200_BAUD                                      (45)
 /* Defines for UART_1 */
-#define UART_1_INST                                                        UART1
-#define UART_1_INST_FREQUENCY                                           40000000
-#define UART_1_INST_IRQHandler                                  UART1_IRQHandler
-#define UART_1_INST_INT_IRQN                                      UART1_INT_IRQn
-#define GPIO_UART_1_RX_PORT                                                GPIOA
-#define GPIO_UART_1_TX_PORT                                                GPIOA
-#define GPIO_UART_1_RX_PIN                                        DL_GPIO_PIN_18
-#define GPIO_UART_1_TX_PIN                                        DL_GPIO_PIN_17
-#define GPIO_UART_1_IOMUX_RX                                     (IOMUX_PINCM40)
-#define GPIO_UART_1_IOMUX_TX                                     (IOMUX_PINCM39)
-#define GPIO_UART_1_IOMUX_RX_FUNC                      IOMUX_PINCM40_PF_UART1_RX
-#define GPIO_UART_1_IOMUX_TX_FUNC                      IOMUX_PINCM39_PF_UART1_TX
-#define UART_1_BAUD_RATE                                                (115200)
-#define UART_1_IBRD_40_MHZ_115200_BAUD                                      (21)
-#define UART_1_FBRD_40_MHZ_115200_BAUD                                      (45)
+#define UART_1_INST                                                        UART4
+#define UART_1_INST_FREQUENCY                                           80000000
+#define UART_1_INST_IRQHandler                                  UART4_IRQHandler
+#define UART_1_INST_INT_IRQN                                      UART4_INT_IRQn
+#define GPIO_UART_1_RX_PORT                                                GPIOB
+#define GPIO_UART_1_TX_PORT                                                GPIOB
+#define GPIO_UART_1_RX_PIN                                        DL_GPIO_PIN_11
+#define GPIO_UART_1_TX_PIN                                        DL_GPIO_PIN_10
+#define GPIO_UART_1_IOMUX_RX                                     (IOMUX_PINCM28)
+#define GPIO_UART_1_IOMUX_TX                                     (IOMUX_PINCM27)
+#define GPIO_UART_1_IOMUX_RX_FUNC                      IOMUX_PINCM28_PF_UART4_RX
+#define GPIO_UART_1_IOMUX_TX_FUNC                      IOMUX_PINCM27_PF_UART4_TX
+#define UART_1_BAUD_RATE                                                  (9600)
+#define UART_1_IBRD_80_MHZ_9600_BAUD                                       (520)
+#define UART_1_FBRD_80_MHZ_9600_BAUD                                        (53)
 
 
 
@@ -197,10 +197,6 @@ extern "C" {
 #define GPIO_GRP_0_RES_PORT                                              (GPIOB)
 #define GPIO_GRP_0_RES_PIN                                      (DL_GPIO_PIN_23)
 #define GPIO_GRP_0_RES_IOMUX                                     (IOMUX_PINCM51)
-/* Defines for BUSY: GPIOC.6 with pinCMx 84 */
-#define GPIO_GRP_0_BUSY_PORT                                             (GPIOC)
-#define GPIO_GRP_0_BUSY_PIN                                     (DL_GPIO_PIN_6)
-#define GPIO_GRP_0_BUSY_IOMUX                                    (IOMUX_PINCM84)
 /* Port definition for Pin Group KEY */
 #define KEY_PORT                                                         (GPIOB)
 

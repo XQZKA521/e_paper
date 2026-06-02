@@ -74,4 +74,6 @@
   ..\Source\ti\driverlib\dl_vref.h ..\Source\ti\driverlib\dl_wwdt.h \
   ..\Source\ti\driverlib\m0p\dl_interrupt.h \
   ..\Source\ti\driverlib\m0p\dl_systick.h ..\User\..\Project\epaper.h \
-  key.h ..\BSP\delay\delay.h
+  ..\User\..\Project\bmp_data.h ..\User\..\Project\uart_receiver.h key.h \
+  ..\BSP\delay\delay.h C:\Software\Keil_v5\ARM\ARMCLANG\include\stdio.h \
+  C:\Software\Keil_v5\ARM\ARMCLANG\include\string.h

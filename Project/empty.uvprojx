@@ -415,6 +415,16 @@
               <FilePath>.\epaper.h</FilePath>
             </File>
             <File>
+              <FileName>bmp_data.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\bmp_data.c</FilePath>
+            </File>
+            <File>
+              <FileName>bmp_data.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\bmp_data.h</FilePath>
+            </File>
+            <File>
               <FileName>key.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\key.c</FilePath>
@@ -433,6 +443,16 @@
               <FileName>DHT11.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\DHT11.h</FilePath>
+            </File>
+            <File>
+              <FileName>uart_receiver.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\uart_receiver.c</FilePath>
+            </File>
+            <File>
+              <FileName>uart_receiver.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\uart_receiver.h</FilePath>
             </File>
           </Files>
         </Group>

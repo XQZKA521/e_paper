@@ -88,6 +88,7 @@ void EPD_Update(uint8_t wait);
 void EPD_ClearBuffer(uint8_t color);
 void EPD_Clear(uint8_t wait);
 void EPD_Refresh_Gram(uint8_t wait);
+void EPD_ClearThenRefresh_Gram(uint8_t wait);
 
 /* Drawing (operate on GRAM) */
 void EPD_DrawPoint(uint16_t x, uint16_t y, uint8_t t);
