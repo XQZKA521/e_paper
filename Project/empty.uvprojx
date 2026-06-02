@@ -400,19 +400,29 @@
               <FilePath>..\BSP\delay\delay.h</FilePath>
             </File>
             <File>
-              <FileName>oled.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\oled.c</FilePath>
-            </File>
-            <File>
-              <FileName>oled.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\oled.h</FilePath>
-            </File>
-            <File>
               <FileName>oledfont.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\oledfont.h</FilePath>
+            </File>
+            <File>
+              <FileName>epaper.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\epaper.c</FilePath>
+            </File>
+            <File>
+              <FileName>epaper.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\epaper.h</FilePath>
+            </File>
+            <File>
+              <FileName>bmp_data.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\bmp_data.c</FilePath>
+            </File>
+            <File>
+              <FileName>bmp_data.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\bmp_data.h</FilePath>
             </File>
             <File>
               <FileName>key.c</FileName>
@@ -433,6 +443,16 @@
               <FileName>DHT11.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\DHT11.h</FilePath>
+            </File>
+            <File>
+              <FileName>uart_receiver.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\uart_receiver.c</FilePath>
+            </File>
+            <File>
+              <FileName>uart_receiver.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\uart_receiver.h</FilePath>
             </File>
           </Files>
         </Group>

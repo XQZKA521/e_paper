@@ -1,8 +1,10 @@
 --cpu Cortex-M0+
 "..\output\delay.o"
-"..\output\oled.o"
+"..\output\epaper.o"
+"..\output\bmp_data.o"
 "..\output\key.o"
 "..\output\dht11.o"
+"..\output\uart_receiver.o"
 "..\output\main.o"
 "..\output\ti_msp_dl_config.o"
 "..\output\dl_adc12.o"
